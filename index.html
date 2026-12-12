@@ -16,12 +16,14 @@
 
     <main>
         <!-- Enter names -->
-        <section id="names-section">
+        <section id="name-section">
             <h2>1. Add Names</h2>
-            <form id="names-form">
-                <input type="text" id="name-input" placeholder="Enter a name" required>
+            <form id="name-form">
+                <input type="text" id="name-input" placeholder="Enter a name" maxlength="40" autocomplete="off" required>
                 <button type="submit">Add</button>
             </form>
+            <p id="name-message" class="message"></p>
+            <p if="name-count"></p>
             <ul id="name-list"></ul>
         </section>
 

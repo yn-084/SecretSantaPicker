@@ -77,3 +77,21 @@ li {
     color: #b3202a;
     font-weight: 600;
 }
+
+.remove-btn {
+    background: #b3202a;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.remove-btn:hover {background: #8f1a22;}
+
+.message {color: #b3202a; margin: 0.5rem 0 0; min-height: 1.2em;}
+
+#names-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 0.25rem 0.75rem;
+    background: #fafafa;
+}
