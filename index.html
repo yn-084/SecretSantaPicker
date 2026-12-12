@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Picker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Secret Santa Picker</h1>
+        <p>Add everyone, set any exclusions, then draw names.</p>
+    </header>
+
+    <main>
+        <!-- Enter names -->
+        <section id="names-section">
+            <h2>1. Add Names</h2>
+            <form id="names-form">
+                <input type="text" id="name-input" placeholder="Enter a name" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="name-list"></ul>
+        </section>
+
+        <!-- Add any exclusions -->
+        <section id="exclusions-section">
+            <h2>2. Exclusions</h2>
+            <p>Pick two people who should not draw each other.</p>
+            <p>If a person should not pick multiple people, include all pairs.</p>
+            <form id="exclusion-form">
+                <select id="exclude-a"></select>
+                <span>&lt;---&gt;</span>
+                <select id="exclude-b"></select>
+                <button type="submit">Add Exclusion</button>
+            </form>
+            <ul id="exclusion-list"></ul>
+        </section>
+
+        <!-- Draw the names -->
+        <section id="draw-section">
+            <h2>3. Draw</h2>
+            <button id="draw-button">Draw Names</button>
+            <p id="message"></p>
+            <ul id="results"></ul>
+        </section>
+    </main>
+
+    <!-- Connecting JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
