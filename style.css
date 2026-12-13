@@ -95,3 +95,21 @@ li {
     padding: 0.25rem 0.75rem;
     background: #fafafa;
 }
+
+footer {
+    text-align: center;
+}
+
+body.dark {background: #1a1a1a; color: #eee;}
+body.dark section {background: #2a2a2a;}
+body.dark h1 {color: #ff6b6b;}
+body.dark input, 
+body.dark select {
+    background: #1a1a1a;
+    color: #eee;
+    border: 1px solid #555;
+}
+
+body.dark li {border-color: #444;}
+body.dark #name-list {background: #222; border-color: #444;}
+body.dark .message {color: #ff8a8a;}

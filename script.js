@@ -19,6 +19,13 @@ const resultsList = document.getElementById("results");
 const revealAllButton = document.getElementById("reveal-all-button");
 let rowControls = [];
 
+const themeToggle = document.getElementById("theme-toggle");
+
+themeToggle.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark");
+    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+});
+
 function secureRandomInt(max) {
     const arr = new Uint32Array(1);
     const limit = Math.floor(0x100000000 / max) * max;
