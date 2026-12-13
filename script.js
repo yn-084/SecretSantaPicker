@@ -16,6 +16,8 @@ const exclusionMessage = document.getElementById("exclusion-message");
 const drawButton = document.getElementById("draw-button");
 const drawMessage = document.getElementById("message");
 const resultsList = document.getElementById("results");
+const revealAllButton = document.getElementById("reveal-all-button");
+let rowControls = [];
 
 function secureRandomInt(max) {
     const arr = new Uint32Array(1);
@@ -81,6 +83,7 @@ drawButton.addEventListener("click", () => {
 
 function renderResults(assignments) {
     resultsList.innerHTML = "";
+    rowControls = [];
     
     assignments.forEach(({giver, receiver}) => {
         const li = document.createElement("li");
@@ -93,21 +96,50 @@ function renderResults(assignments) {
         revealBtn.textContent = "Reveal";
 
         let shown = false;
-        revealBtn.addEventListener("click", () => {
+        function setShown(value) {
             shown = !shown;
             label.textContent = shown ? `${giver} -> ${receiver}` : giver;
             revealBtn.textContent = shown ? "Hide" : "Reveal";
+        }
+
+        revealBtn.addEventListener("click", () => {
+            setShown(!shown);
+            updateRevealAllLabel();    
         });
+
+        rowControls.push({setShown, isShown: () => shown});
 
         li.append(label, revealBtn);
         resultsList.appendChild(li);
     });
+
+    revealAllButton.hidden = false;
+    updateRevealAllLabel();
+}
+
+function updateRevealAllLabel() {
+    const allShown = rowControls.length > 0 && rowControls.every((c) => c.isShown());
+    revealAllButton.textContent = allShown ? "Hide All" : "Reveal All";
 }
 
 function clearResults() {
     resultsList.innerHTML = "";
     drawMessage.textContent = "";
+    rowControls = [];
+    revealAllButton.hidden = true;
 }
+
+revealAllButton.addEventListener("click", () => {
+    const anyHidden = rowControls.some((c) => !c.isShown());
+
+    if (anyHidden) {
+        const ok = confirm("This will show everyone's match. If you are the coordinator, continue?");
+        if (!ok) return;
+    }
+
+    rowControls.forEach((c) => c.setShown(anyHidden));
+    updateRevealAllLabel();
+})
 
 exclusionForm.addEventListener("submit", (e) => {
     e.preventDefault();
