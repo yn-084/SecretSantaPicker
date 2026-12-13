@@ -13,6 +13,102 @@ const excludeB = document.getElementById("exclude-b");
 const exclusionList = document.getElementById("exclusion-list");
 const exclusionMessage = document.getElementById("exclusion-message");
 
+const drawButton = document.getElementById("draw-button");
+const drawMessage = document.getElementById("message");
+const resultsList = document.getElementById("results");
+
+function secureRandomInt(max) {
+    const arr = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / max) * max;
+    let x;
+    do {
+        crypto.getRandomValues(arr);
+        x = arr[0];
+    } while (x >= limit);
+
+    return x % max;
+}
+
+function shuffle(list) {
+    const copy = [...list];
+    
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+function isExcluded(a, b) {
+    return exclusions.some(
+        ([x, y]) => (x === a && y === b) || (x === b && y === a)
+    );
+}
+
+function generateDraw(maxAttempts = 20000) {
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        const receivers = shuffle(names);
+        const valid = names.every(
+            (giver, i) => giver !== receivers[i] && !isExcluded(giver, receivers[i])
+        );
+
+        if (valid) {
+            return names.map((giver, i) => ({giver, receiver: receivers[i]}));
+        }
+    }
+
+    return null;
+}
+
+drawButton.addEventListener("click", () => {
+    resultsList.innerHTML = "";
+    drawMessage.textContent = "";
+
+    if (names.length < 3) {
+        drawMessage.textContent = "Add at least 3 names to draw.";
+        return;
+    }
+
+    const assignments = generateDraw();
+    if (!assignments) {
+        drawMessage.textContent = "No valid draw is possible with these exclusions. Try removing one.";
+        return;
+    }
+
+    renderResults(assignments);
+});
+
+function renderResults(assignments) {
+    resultsList.innerHTML = "";
+    
+    assignments.forEach(({giver, receiver}) => {
+        const li = document.createElement("li");
+
+        const label = document.createElement("span");
+        label.textContent = giver;
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.textContent = "Reveal";
+
+        let shown = false;
+        revealBtn.addEventListener("click", () => {
+            shown = !shown;
+            label.textContent = shown ? `${giver} -> ${receiver}` : giver;
+            revealBtn.textContent = shown ? "Hide" : "Reveal";
+        });
+
+        li.append(label, revealBtn);
+        resultsList.appendChild(li);
+    });
+}
+
+function clearResults() {
+    resultsList.innerHTML = "";
+    drawMessage.textContent = "";
+}
+
 exclusionForm.addEventListener("submit", (e) => {
     e.preventDefault();
     addExclusion(excludeA.value, excludeB.value);
@@ -72,6 +168,7 @@ function renderExclusionSelects() {
 }
 
 function renderExclusions() {
+    clearResults();
     exclusionList.innerHTML = "";
 
     if (exclusions.length === 0) {
